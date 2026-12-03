@@ -26,10 +26,10 @@ jobs:
           enable-cache: true
 
       - name: Set up Python
-        run: uv python install
+        run: uv python install 3.13
 
       - name: Create virtual environment
-        run: uv venv
+        run: uv venv --python 3.13
 
       - name: Install dependencies
         run: uv pip install -r requirements.txt -r requirements-dev.txt
