@@ -33,7 +33,6 @@ class KirokuClient:
         timeout_videos_batch_seconds: float,
         timeout_receipts_seconds: float,
         timeout_receipts_manual_seconds: float,
-        timeout_study_japanese_seconds: float,
         timeout_default_seconds: float,
         max_retries: int,
         client: httpx.AsyncClient | None = None,
@@ -44,7 +43,6 @@ class KirokuClient:
         self._timeout_videos_batch = timeout_videos_batch_seconds
         self._timeout_receipts = timeout_receipts_seconds
         self._timeout_receipts_manual = timeout_receipts_manual_seconds
-        self._timeout_study_japanese = timeout_study_japanese_seconds
         self._timeout_default = timeout_default_seconds
         self._max_retries = max_retries
         self._client = client or httpx.AsyncClient(timeout=self._timeout_default)
@@ -156,7 +154,6 @@ class KirokuClient:
             "/api/v1/videos/batch": self._timeout_videos_batch,
             "/api/v1/receipts": self._timeout_receipts,
             "/api/v1/receipts/manual": self._timeout_receipts_manual,
-            "/api/v1/study-assets/japanese": self._timeout_study_japanese,
         }
         return endpoint_timeouts.get(endpoint, self._timeout_default)
 

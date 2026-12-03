@@ -23,7 +23,6 @@ async def test_receipts_request_sends_expected_multipart_fields():
             timeout_videos_batch_seconds=6,
             timeout_receipts_seconds=7,
             timeout_receipts_manual_seconds=8,
-            timeout_study_japanese_seconds=9,
             timeout_default_seconds=10,
             max_retries=3,
             client=http_client,

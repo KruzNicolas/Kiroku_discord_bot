@@ -28,7 +28,6 @@ def build_handler(config: BotConfig) -> tuple[DiscordMessageHandler, KirokuClien
         timeout_videos_batch_seconds=config.request_timeout_videos_batch_seconds,
         timeout_receipts_seconds=config.request_timeout_receipts_seconds,
         timeout_receipts_manual_seconds=config.request_timeout_receipts_manual_seconds,
-        timeout_study_japanese_seconds=config.request_timeout_study_japanese_seconds,
         timeout_default_seconds=config.request_timeout_default_seconds,
         max_retries=config.max_retries,
     )

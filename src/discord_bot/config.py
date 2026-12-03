@@ -80,12 +80,10 @@ class BotConfig:
     route_channel_id_videos: str
     route_channel_id_receipts_photos: str
     route_channel_id_receipts_manual: str
-    route_channel_id_study_japanese: str
     request_timeout_videos_seconds: float = 120.0
     request_timeout_videos_batch_seconds: float = 120.0
     request_timeout_receipts_seconds: float = 300.0
     request_timeout_receipts_manual_seconds: float = 120.0
-    request_timeout_study_japanese_seconds: float = 90.0
     request_timeout_default_seconds: float = 120.0
     max_attachment_size_bytes: int = 20 * 1024 * 1024
     max_retries: int = 3
@@ -115,9 +113,6 @@ class BotConfig:
             "DISCORD_CHANNEL_ID_RECEIPTS_MANUAL": os.getenv(
                 "DISCORD_CHANNEL_ID_RECEIPTS_MANUAL", ""
             ).strip(),
-            "DISCORD_CHANNEL_ID_STUDY_JAPANESE": os.getenv(
-                "DISCORD_CHANNEL_ID_STUDY_JAPANESE", ""
-            ).strip(),
         }
         missing = [name for name, value in required.items() if not value]
         if missing:
@@ -134,9 +129,6 @@ class BotConfig:
         ).strip()
         timeout_receipts_manual_raw = os.getenv(
             "REQUEST_TIMEOUT_RECEIPTS_MANUAL_SECONDS", "120"
-        ).strip()
-        timeout_study_japanese_raw = os.getenv(
-            "REQUEST_TIMEOUT_STUDY_JAPANESE_SECONDS", "90"
         ).strip()
         timeout_default_raw = os.getenv(
             "REQUEST_TIMEOUT_DEFAULT_SECONDS", "120"
@@ -160,13 +152,11 @@ class BotConfig:
         route_channel_id_receipts_manual = required[
             "DISCORD_CHANNEL_ID_RECEIPTS_MANUAL"
         ]
-        route_channel_id_study_japanese = required["DISCORD_CHANNEL_ID_STUDY_JAPANESE"]
 
         timeout_videos = float(timeout_videos_raw)
         timeout_videos_batch = float(timeout_videos_batch_raw)
         timeout_receipts = float(timeout_receipts_raw)
         timeout_receipts_manual = float(timeout_receipts_manual_raw)
-        timeout_study_japanese = float(timeout_study_japanese_raw)
         timeout_default = float(timeout_default_raw)
         max_attachment_size_bytes = int(max_size_raw)
         max_retries = int(max_retries_raw)
@@ -185,10 +175,6 @@ class BotConfig:
             route_channel_id_receipts_manual,
             env_name="DISCORD_CHANNEL_ID_RECEIPTS_MANUAL",
         )
-        _validate_snowflake(
-            route_channel_id_study_japanese,
-            env_name="DISCORD_CHANNEL_ID_STUDY_JAPANESE",
-        )
         _validate_api_base_url(api_base_url)
         _validate_timeout(timeout_videos, env_name="REQUEST_TIMEOUT_VIDEOS_SECONDS")
         _validate_timeout(
@@ -198,10 +184,6 @@ class BotConfig:
         _validate_timeout(
             timeout_receipts_manual,
             env_name="REQUEST_TIMEOUT_RECEIPTS_MANUAL_SECONDS",
-        )
-        _validate_timeout(
-            timeout_study_japanese,
-            env_name="REQUEST_TIMEOUT_STUDY_JAPANESE_SECONDS",
         )
         _validate_timeout(timeout_default, env_name="REQUEST_TIMEOUT_DEFAULT_SECONDS")
         _validate_retries(max_retries, env_name="MAX_RETRIES")
@@ -221,12 +203,10 @@ class BotConfig:
             route_channel_id_videos=route_channel_id_videos,
             route_channel_id_receipts_photos=route_channel_id_receipts_photos,
             route_channel_id_receipts_manual=route_channel_id_receipts_manual,
-            route_channel_id_study_japanese=route_channel_id_study_japanese,
             request_timeout_videos_seconds=timeout_videos,
             request_timeout_videos_batch_seconds=timeout_videos_batch,
             request_timeout_receipts_seconds=timeout_receipts,
             request_timeout_receipts_manual_seconds=timeout_receipts_manual,
-            request_timeout_study_japanese_seconds=timeout_study_japanese,
             request_timeout_default_seconds=timeout_default,
             max_attachment_size_bytes=max_attachment_size_bytes,
             max_retries=max_retries,
@@ -240,5 +220,4 @@ class BotConfig:
             "videos": self.route_channel_id_videos,
             "receipts": self.route_channel_id_receipts_photos,
             "receipts-manual": self.route_channel_id_receipts_manual,
-            "japanese": self.route_channel_id_study_japanese,
         }

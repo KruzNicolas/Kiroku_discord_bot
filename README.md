@@ -2,7 +2,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 
-Discord bot that acts as a gateway to the Kiroku API. Receives messages from specific channels and automatically routes them to the corresponding endpoints to process YouTube videos, purchase receipts, and Japanese study assets.
+Discord bot that acts as a gateway to the Kiroku API. Receives messages from specific channels and automatically routes them to the corresponding endpoints to process YouTube videos and purchase receipts.
 
 ## 🚀 Features
 
@@ -75,7 +75,6 @@ REQUEST_TIMEOUT_SECONDS=20
 | `videos` | YouTube URLs (1 or more) | `/api/v1/videos` or `/api/v1/videos/batch` |
 | `receipts` | Receipt image + optional text | `/api/v1/receipts` |
 | `receipts-manual` | Structured text | `/api/v1/receipts/manual` |
-| `japanese` | Study asset image | `/api/v1/study-assets/japanese` |
 
 ### Examples by Channel
 
@@ -112,16 +111,6 @@ Use structured command format:
 Format: `date=YYYY-MM-DD category=<Category> store="<Name>" items="Product|quantity|price;..."`
 
 Valid categories: `Groceries`, `Pharmacy`, `Transport`, `Utilities`, `Subscriptions`, `Debt`, `Leisure`, `Others`
-
-#### 🇯🇵 Japanese Channel
-
-Send an image with optional text as note:
-
-```
-for future manual anki cards
-```
-
-Attach study material image.
 
 ### Bot Reactions
 

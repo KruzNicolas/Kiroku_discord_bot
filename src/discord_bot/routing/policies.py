@@ -36,11 +36,4 @@ POLICIES: dict[str, ChannelPolicy] = {
         endpoint_batch=None,
         accepts_attachments=False,
     ),
-    "japanese": ChannelPolicy(
-        channel_name="japanese",
-        kind=ChannelKind.JAPANESE,
-        endpoint_single="/api/v1/study-assets/japanese",
-        endpoint_batch=None,
-        accepts_attachments=True,
-    ),
 }

@@ -30,12 +30,10 @@ def _config(*, allowed_users: set[str] | None = None) -> BotConfig:
         route_channel_id_videos="c-videos",
         route_channel_id_receipts_photos="c-receipts",
         route_channel_id_receipts_manual="c-receipts-manual",
-        route_channel_id_study_japanese="c-japanese",
         request_timeout_videos_seconds=120.0,
         request_timeout_videos_batch_seconds=120.0,
         request_timeout_receipts_seconds=300.0,
         request_timeout_receipts_manual_seconds=120.0,
-        request_timeout_study_japanese_seconds=90.0,
         request_timeout_default_seconds=120.0,
         manual_receipt_dedupe_window_seconds=60,
     )

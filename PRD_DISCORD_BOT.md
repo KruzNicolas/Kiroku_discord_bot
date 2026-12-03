@@ -29,7 +29,7 @@ This adapter is a **channel gateway**, not a business-logic service. Domain logi
 
 ### Out of scope
 
-- Core processing logic (videos/receipts/study assets).
+- Core processing logic (videos/receipts).
 - Multi-tenant support.
 - Advanced moderation workflows.
 
@@ -42,7 +42,6 @@ This adapter is a **channel gateway**, not a business-logic service. Domain logi
 - `videos` channel -> `/api/v1/videos` or `/api/v1/videos/batch`
 - `receipts` channel -> `/api/v1/receipts`
 - `receipts-manual` channel (or command) -> `/api/v1/receipts/manual`
-- `japanese` channel -> `/api/v1/study-assets/japanese`
 
 ### Channel-gated mode (no slash commands)
 
@@ -51,7 +50,6 @@ For private-server operation, routing is channel-only (no slash commands require
 - `videos` -> text message with one or more YouTube links.
 - `receipts` -> image attachment required; message text is optional `store_hint`.
 - `receipts-manual` -> structured text payload only (manual purchases).
-- `japanese` -> image attachment required; message text maps to optional `note`.
 
 If content type does not match channel policy, bot rejects with concise guidance (`❌`).
 
@@ -59,15 +57,12 @@ If content type does not match channel policy, bot rejects with concise guidance
 
 - If video channel message has 1 YouTube URL -> single endpoint.
 - If it has 2+ URLs -> batch endpoint.
-- Attachments in receipts/study channels are normalized before API call:
+- Attachments in receipt channels are normalized before API call:
   - Accept common image sources (`jpg`, `jpeg`, `png`).
   - Send receipts to API as `multipart/form-data` with:
     - `receipt_image` (binary file)
     - optional `store_hint`
     - optional `request_id`
-  - Send Japanese study assets to API as `multipart/form-data` with:
-    - `image` (binary file, jpeg/png)
-    - optional `note`
 - Manual small purchases can be sent as JSON to `/api/v1/receipts/manual`:
   - `date`, `category`, `store`, `items[{product, quantity, price}]`, `request_id` created by the bot.
 
@@ -222,15 +217,6 @@ Mapping:
 - `category` -> one allowed API category
 - `store` -> string
 - `items` -> split by `;`, then each item split by `|` => `{product, quantity, price}`
-
-### Study Japanese channel
-
-- Requires image attachment.
-- Send `multipart/form-data`:
-  - `image` (required)
-  - `note` (optional)
-
----
 
 ## 10. Attachment normalization and limits
 

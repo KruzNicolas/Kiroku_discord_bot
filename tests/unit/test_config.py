@@ -17,7 +17,6 @@ def _set_valid_required_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DISCORD_CHANNEL_ID_VIDEOS", "123456789012345679")
     monkeypatch.setenv("DISCORD_CHANNEL_ID_RECEIPTS_PHOTOS", "123456789012345680")
     monkeypatch.setenv("DISCORD_CHANNEL_ID_RECEIPTS_MANUAL", "123456789012345681")
-    monkeypatch.setenv("DISCORD_CHANNEL_ID_STUDY_JAPANESE", "123456789012345682")
 
 
 def _clear_required_env(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -30,7 +29,6 @@ def _clear_required_env(monkeypatch: pytest.MonkeyPatch) -> None:
         "DISCORD_CHANNEL_ID_VIDEOS",
         "DISCORD_CHANNEL_ID_RECEIPTS_PHOTOS",
         "DISCORD_CHANNEL_ID_RECEIPTS_MANUAL",
-        "DISCORD_CHANNEL_ID_STUDY_JAPANESE",
     ]
     for key in keys:
         monkeypatch.delenv(key, raising=False)
@@ -51,7 +49,6 @@ def test_from_env_loads_dotenv_file(monkeypatch: pytest.MonkeyPatch, tmp_path: P
                 "DISCORD_CHANNEL_ID_VIDEOS=123456789012345679",
                 "DISCORD_CHANNEL_ID_RECEIPTS_PHOTOS=123456789012345680",
                 "DISCORD_CHANNEL_ID_RECEIPTS_MANUAL=123456789012345681",
-                "DISCORD_CHANNEL_ID_STUDY_JAPANESE=123456789012345682",
             ]
         ),
         encoding="utf-8",
@@ -66,7 +63,6 @@ def test_from_env_loads_dotenv_file(monkeypatch: pytest.MonkeyPatch, tmp_path: P
         "videos": "123456789012345679",
         "receipts": "123456789012345680",
         "receipts-manual": "123456789012345681",
-        "japanese": "123456789012345682",
     }
 
 
@@ -87,7 +83,6 @@ def test_from_env_uses_endpoint_timeout_defaults(monkeypatch: pytest.MonkeyPatch
     monkeypatch.delenv("REQUEST_TIMEOUT_VIDEOS_BATCH_SECONDS", raising=False)
     monkeypatch.delenv("REQUEST_TIMEOUT_RECEIPTS_SECONDS", raising=False)
     monkeypatch.delenv("REQUEST_TIMEOUT_RECEIPTS_MANUAL_SECONDS", raising=False)
-    monkeypatch.delenv("REQUEST_TIMEOUT_STUDY_JAPANESE_SECONDS", raising=False)
     monkeypatch.delenv("REQUEST_TIMEOUT_DEFAULT_SECONDS", raising=False)
 
     config = BotConfig.from_env()
@@ -96,7 +91,6 @@ def test_from_env_uses_endpoint_timeout_defaults(monkeypatch: pytest.MonkeyPatch
     assert config.request_timeout_videos_batch_seconds == 120.0
     assert config.request_timeout_receipts_seconds == 300.0
     assert config.request_timeout_receipts_manual_seconds == 120.0
-    assert config.request_timeout_study_japanese_seconds == 90.0
     assert config.request_timeout_default_seconds == 120.0
     assert config.manual_receipt_dedupe_window_seconds == 60
 
@@ -107,7 +101,6 @@ def test_from_env_overrides_endpoint_timeout_values(monkeypatch: pytest.MonkeyPa
     monkeypatch.setenv("REQUEST_TIMEOUT_VIDEOS_BATCH_SECONDS", "2")
     monkeypatch.setenv("REQUEST_TIMEOUT_RECEIPTS_SECONDS", "3")
     monkeypatch.setenv("REQUEST_TIMEOUT_RECEIPTS_MANUAL_SECONDS", "4")
-    monkeypatch.setenv("REQUEST_TIMEOUT_STUDY_JAPANESE_SECONDS", "5")
     monkeypatch.setenv("REQUEST_TIMEOUT_DEFAULT_SECONDS", "6")
     monkeypatch.setenv("MANUAL_RECEIPT_DEDUPE_WINDOW_SECONDS", "30")
 
@@ -117,7 +110,6 @@ def test_from_env_overrides_endpoint_timeout_values(monkeypatch: pytest.MonkeyPa
     assert config.request_timeout_videos_batch_seconds == 2.0
     assert config.request_timeout_receipts_seconds == 3.0
     assert config.request_timeout_receipts_manual_seconds == 4.0
-    assert config.request_timeout_study_japanese_seconds == 5.0
     assert config.request_timeout_default_seconds == 6.0
     assert config.manual_receipt_dedupe_window_seconds == 30
 

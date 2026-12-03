@@ -23,12 +23,10 @@ def _config() -> BotConfig:
         route_channel_id_videos="c-videos",
         route_channel_id_receipts_photos="c-receipts",
         route_channel_id_receipts_manual="c-receipts-manual",
-        route_channel_id_study_japanese="c-japanese",
         request_timeout_videos_seconds=120.0,
         request_timeout_videos_batch_seconds=120.0,
         request_timeout_receipts_seconds=300.0,
         request_timeout_receipts_manual_seconds=120.0,
-        request_timeout_study_japanese_seconds=90.0,
         request_timeout_default_seconds=120.0,
     )
 
@@ -132,9 +130,9 @@ async def test_attachment_normalization_error_is_handled_gracefully() -> None:
         )
     )
 
-    message = _message(channel_id="c-japanese", content="")
+    message = _message(channel_id="c-videos", content="")
     attachment = SimpleNamespace(
-        filename="study.jpg",
+        filename="attachment.jpg",
         content_type="image/jpeg",
         read=AsyncMock(
             side_effect=AttachmentNormalizationError("Unsupported attachment type")
@@ -193,12 +191,10 @@ async def test_help_manual_still_enforces_allowlist() -> None:
         route_channel_id_videos="c-videos",
         route_channel_id_receipts_photos="c-receipts",
         route_channel_id_receipts_manual="c-receipts-manual",
-        route_channel_id_study_japanese="c-japanese",
         request_timeout_videos_seconds=120.0,
         request_timeout_videos_batch_seconds=120.0,
         request_timeout_receipts_seconds=300.0,
         request_timeout_receipts_manual_seconds=120.0,
-        request_timeout_study_japanese_seconds=90.0,
         request_timeout_default_seconds=120.0,
     )
     client = Mock()

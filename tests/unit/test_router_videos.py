@@ -8,7 +8,6 @@ ROUTE_CHANNEL_IDS = {
     "videos": "c-videos",
     "receipts": "c-receipts-photos",
     "receipts-manual": "c-receipts-manual",
-    "japanese": "c-study-japanese",
 }
 
 

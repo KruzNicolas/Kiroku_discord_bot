@@ -22,7 +22,6 @@ async def test_outbound_request_contains_required_headers():
             timeout_videos_batch_seconds=6,
             timeout_receipts_seconds=7,
             timeout_receipts_manual_seconds=8,
-            timeout_study_japanese_seconds=9,
             timeout_default_seconds=10,
             max_retries=3,
             client=http_client,
@@ -59,7 +58,6 @@ async def test_outbound_request_contains_required_headers():
         ("/api/v1/videos/batch", 22),
         ("/api/v1/receipts", 33),
         ("/api/v1/receipts/manual", 44),
-        ("/api/v1/study-assets/japanese", 55),
         ("/api/v1/unknown", 66),
     ],
 )
@@ -81,7 +79,6 @@ async def test_outbound_request_uses_timeout_mapped_by_endpoint(
             timeout_videos_batch_seconds=22,
             timeout_receipts_seconds=33,
             timeout_receipts_manual_seconds=44,
-            timeout_study_japanese_seconds=55,
             timeout_default_seconds=66,
             max_retries=3,
             client=http_client,

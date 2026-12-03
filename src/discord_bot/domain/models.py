@@ -9,7 +9,6 @@ class ChannelKind(str, Enum):
     VIDEOS = "videos"
     RECEIPTS = "receipts"
     RECEIPTS_MANUAL = "receipts-manual"
-    JAPANESE = "japanese"
 
 
 @dataclass(frozen=True)

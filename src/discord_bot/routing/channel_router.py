@@ -318,26 +318,6 @@ def route_message(
             payload=parse_receipt_manual_payload(message.content),
         )
 
-    if policy.kind == ChannelKind.JAPANESE:
-        if not message.attachments:
-            raise RoutingError("Japanese channel requires an image attachment")
-        attachment = message.attachments[0]
-        return RouteDecision(
-            endpoint=policy.endpoint_single,
-            method="POST",
-            content_type="multipart/form-data",
-            multipart_files={
-                "image": (
-                    attachment.filename,
-                    attachment.data,
-                    attachment.content_type,
-                ),
-            },
-            multipart_data={"note": message.content.strip()}
-            if message.content.strip()
-            else {},
-        )
-
     raise RoutingError(f"Unsupported channel policy kind: {policy.kind}")
 
 
